@@ -1,56 +1,17 @@
 {
-  "name": "kravnai",
+  "name": "kravenai",
   "version": "1.0.0",
-  "private": true,
-  "dependencies": {
-    "@fortawesome/fontawesome-svg-core": "^6.7.2",
-    "@fortawesome/free-solid-svg-icons": "^6.7.2",
-    "@fortawesome/react-fontawesome": "^0.2.2",
-    "aframe": "^1.7.1",
-    "aframe-extras": "^7.5.4",
-    "bcrypt": "^5.1.1",
-    "chart.js": "^4.4.9",
-    "cors": "^2.8.5",
-    "crypto-js": "^4.2.0",
-    "express": "^5.1.0",
-    "firebase": "^11.6.0",
-    "firebase-admin": "^13.3.0",
-    "hibp": "^15.0.1",
-    "mysql2": "^3.14.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-force-graph": "^1.47.6",
-    "react-force-graph-2d": "^1.27.1",
-    "react-icons": "^5.5.0",
-    "react-router-dom": "^7.5.1",
-    "react-scripts": "5.0.1",
-    "web-vitals": "^2.1.4"
+  "description": "KravenAI - Advanced Password Security Platform",
+  "scripts": {
+    "build": "cd frontend && npm install && npm run build",
+    "start": "cd frontend && npm start",
+    "dev": "concurrently \"cd frontend && npm start\" \"cd backend && python app.py\"",
+    "install-all": "cd frontend && npm install && cd ../backend && pip install -r requirements.txt"
   },
   "devDependencies": {
-    "@babel/plugin-proposal-private-property-in-object": "^7.21.11"
+    "concurrently": "^7.6.0"
   },
-  "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "engines": {
+    "node": ">=14.0.0"
   }
 }

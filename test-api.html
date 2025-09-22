@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+</head>
+<body>
+    <h1>Testing KravenAI API</h1>
+    <button onclick="testHealth()">Test Health Endpoint</button>
+    <button onclick="testPasswordAnalysis()">Test Password Analysis</button>
+    <div id="result"></div>
+
+    <script>
+        const API_URL = 'https://kraven-aghgd7au1-akshat-portfolio.vercel.app/api';
+        
+        async function testHealth() {
+            try {
+                const response = await fetch(`${API_URL}/health`);
+                const data = await response.json();
+                document.getElementById('result').innerHTML = `<h3>Health Check:</h3><pre>${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (error) {
+                document.getElementById('result').innerHTML = `<h3>Error:</h3><p>${error.message}</p>`;
+            }
+        }
+        
+        async function testPasswordAnalysis() {
+            try {
+                const response = await fetch(`${API_URL}/analyze-password`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ password: 'test123' })
+                });
+                const data = await response.json();
+                document.getElementById('result').innerHTML = `<h3>Password Analysis:</h3><pre>${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (error) {
+                document.getElementById('result').innerHTML = `<h3>Error:</h3><p>${error.message}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>
+

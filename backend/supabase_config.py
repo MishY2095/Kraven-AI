@@ -3,7 +3,7 @@ from supabase import create_client, Client
 
 # Supabase configuration
 SUPABASE_URL = os.getenv('SUPABASE_URL', 'https://olpusbrxifngpvarhjgu.supabase.co')
-SUPABASE_KEY = os.getenv('SUPABASE_ANON_KEY', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9scHVzYnJ4aWZuZ3B2YXJoamd1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTg1NjQ3MjUsImV4cCI6MjA3NDE0MDcyNX0.AgapCYLQpcZWppUlqq8ye4RyAjuaOtb_PogV5xmE_c4')
+SUPABASE_KEY = os.getenv('SUPABASE_SERVICE_KEY', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9scHVzYnJ4aWZuZ3B2YXJoamd1Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1ODU2NDcyNSwiZXhwIjoyMDc0MTQwNzI1fQ.INomJdhRdJJRyGCYLnrmd_qGJwKvSt7Fw4_z4IclvOE')
 
 # Create Supabase client
 supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)

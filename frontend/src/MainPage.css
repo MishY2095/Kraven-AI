@@ -528,11 +528,11 @@ body {
     }
     
     .hero-image-left {
-        left: -10%;
+        left: -2%;
     }
     
     .hero-image-right {
-        right: -10%;
+        right: -2%;
     }
     
     .hero-image-left,
@@ -1624,7 +1624,7 @@ body {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    z-index: 1;
+    z-index: 2;
     opacity: 1;
     display: flex;
     align-items: center;
@@ -1632,11 +1632,11 @@ body {
 }
 
 .hero-image-left {
-    left: -15%;
+    left: -5%;
 }
 
 .hero-image-right {
-    right: -15%;
+    right: -5%;
 }
 
 .hero-img {

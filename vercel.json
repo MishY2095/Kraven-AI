@@ -22,10 +22,5 @@
       "src": "/(.*)",
       "dest": "/frontend/build/$1"
     }
-  ],
-  "functions": {
-    "backend/api/index.py": {
-      "maxDuration": 30
-    }
-  }
+  ]
 }

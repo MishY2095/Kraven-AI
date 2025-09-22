@@ -5,14 +5,16 @@ from threading import Thread
 import time
 
 def run_frontend():
-    os.chdir('frontend')
+    frontend_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'frontend')
+    os.chdir(frontend_path)
     if sys.platform == 'win32':
         subprocess.run('npm start', shell=True)
     else:
         subprocess.run('npm start', shell=True)
 
 def run_backend():
-    os.chdir('backend')
+    backend_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'backend')
+    os.chdir(backend_path)
     if sys.platform == 'win32':
         subprocess.run('python app.py', shell=True)
     else:

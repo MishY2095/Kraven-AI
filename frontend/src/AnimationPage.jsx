@@ -47,7 +47,7 @@ const AnimationPage = ({ onComplete }) => {
 
       {/* Main title */}
       <div className="cyber-title">
-        <h1 className="title-main">Breach.ai</h1>
+        <h1 className="title-main">KravnAI</h1>
         <h2 className="title-sub">Password Strength Analyzer</h2>
       </div>
     </div>

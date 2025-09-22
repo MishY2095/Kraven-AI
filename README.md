@@ -1,4 +1,4 @@
-# Password Strength Analyzer and Manager
+# KravnAI - Password Strength Analyzer and Manager
 
 A comprehensive password security solution that combines advanced machine learning, cryptographic analysis, and real-time vulnerability assessment to help users create and manage secure passwords.
 
@@ -83,7 +83,7 @@ git clone [repository-url]
 
 2. Install frontend dependencies:
 \`\`\`bash
-cd barcalys_hackathon/frontend
+cd kravnai/frontend
 npm install
 \`\`\`
 

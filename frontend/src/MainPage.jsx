@@ -2,7 +2,7 @@ import { useState, useCallback, useEffect, useMemo } from "react";
 import "./App.css";
 import "./MainPage.jsx";
 import AttackSimulator from "./AttackSimulator";
-import logo from "./images/BCS-745d30bf.png";
+// Logo import removed - no longer needed
 import { useNavigate } from "react-router-dom";
 import Chatbot from "./Chatbot";
 import Mainpage from "./MainPage.css";
@@ -292,8 +292,8 @@ const analyzePassword = (password) => {
     },
     PERSONAL_INFO: {
       name: "Personal Info",
-      description: "Uses names/birthdays",
-      indicator: (p) => p.toLowerCase().includes("barclays"),
+      description: "Uses personal information",
+      indicator: (p) => false, // Removed specific company reference
       severity: "high",
     },
     SPRAYING: {
@@ -378,13 +378,15 @@ const MainPage = ({ password, setPassword, showPassword, setShowPassword }) => {
     datasets: [{
       label: 'Attack Vulnerability',
       data: [0, 0, 0, 0, 0, 0],
-      backgroundColor: 'rgba(0, 255, 255, 0.2)',
-      borderColor: 'rgba(0, 255, 255, 1)',
-      borderWidth: 2,
-      pointBackgroundColor: 'rgba(0, 255, 255, 1)',
+      backgroundColor: 'rgba(255, 23, 68, 0.2)',
+      borderColor: 'rgba(255, 23, 68, 1)',
+      borderWidth: 3,
+      pointBackgroundColor: 'rgba(255, 23, 68, 1)',
       pointBorderColor: '#fff',
       pointHoverBackgroundColor: '#fff',
-      pointHoverBorderColor: 'rgba(0, 255, 255, 1)'
+      pointHoverBorderColor: 'rgba(255, 23, 68, 1)',
+      pointRadius: 6,
+      pointHoverRadius: 8
     }]
   });
 
@@ -396,19 +398,25 @@ const MainPage = ({ password, setPassword, showPassword, setShowPassword }) => {
         max: 100,
         ticks: {
           stepSize: 20,
-          color: 'rgba(0, 255, 255, 0.8)',
-          backdropColor: 'transparent'
+          color: 'rgba(255, 23, 68, 0.8)',
+          backdropColor: 'transparent',
+          font: {
+            size: 12,
+            family: 'Orbitron, Exo 2, monospace'
+          }
         },
         grid: {
-          color: 'rgba(0, 255, 255, 0.3)'
+          color: 'rgba(255, 23, 68, 0.3)'
         },
         angleLines: {
-          color: 'rgba(0, 255, 255, 0.3)'
+          color: 'rgba(255, 23, 68, 0.3)'
         },
         pointLabels: {
-          color: 'rgba(0, 255, 255, 0.8)',
+          color: 'rgba(255, 23, 68, 0.9)',
           font: {
-            size: 12
+            size: 12,
+            family: 'Orbitron, Exo 2, monospace',
+            weight: 'bold'
           }
         }
       }
@@ -482,45 +490,7 @@ const MainPage = ({ password, setPassword, showPassword, setShowPassword }) => {
     setShowAttackAnalysis(true);
   };
 
-  useEffect(() => {
-    // Check if user has completed face authentication
-    const checkAuthStatus = async () => {
-      try {
-        const token = localStorage.getItem("token");
-        const facialId = localStorage.getItem("facialId");
-
-        if (!token) {
-          return; // Allow unauthenticated access to main page
-        }
-
-        // If no facialId exists but user is logged in, redirect to appropriate face auth
-        if (token && !facialId) {
-          try {
-            const response = await fetch("/api/auth/check-face-auth", {
-              headers: {
-                Authorization: `Bearer ${token}`,
-              },
-            });
-
-            if (response.ok) {
-              const data = await response.json();
-              if (data.hasFaceAuth) {
-                localStorage.setItem("facialId", data.facialId);
-              } else {
-                window.location.href = "/face-auth.html?action=enroll";
-              }
-            }
-          } catch (error) {
-            console.error("Error checking face auth status:", error);
-          }
-        }
-      } catch (error) {
-        console.error("Error in checkAuthStatus:", error);
-      }
-    };
-
-    checkAuthStatus();
-  }, [navigate]);
+  // Removed authentication logic - app now works without authentication
 
   const calculateCharsetSize = (pwd) => {
     let size = 0;
@@ -559,8 +529,8 @@ const MainPage = ({ password, setPassword, showPassword, setShowPassword }) => {
       },
       PERSONAL_INFO: {
         name: "Personal Info",
-        description: "Uses names/birthdays",
-        indicator: (pwd) => pwd.toLowerCase().includes("barclays"),
+        description: "Uses personal information",
+        indicator: (pwd) => false, // Removed specific company reference
         severity: "high",
       },
       SPRAYING: {
@@ -692,14 +662,7 @@ const MainPage = ({ password, setPassword, showPassword, setShowPassword }) => {
       });
     }
 
-    if (lowerPwd.includes("barclays")) {
-      review.push({
-        title: "Contains Personal Info",
-        description:
-          "Your password contains identifiable information that can be easily guessed.",
-        severity: "high",
-      });
-    }
+    // Removed specific company reference check
 
     return review;
   }, []);
@@ -1080,27 +1043,42 @@ const MainPage = ({ password, setPassword, showPassword, setShowPassword }) => {
     <div className="app">
       <header className="app-header">
         <div className="header-content">
-          <div className="logo-container">
-            <img src={logo} alt="Barclays" className="app-logo" />
-            <h1>Barclays</h1>
+          <div className="header-title">
+            <h1>KravnAI</h1>
           </div>
           <div className="header-buttons">
-            <button className="login-btn" onClick={() => navigate("/login")}>
-              Login
+            <button className="dashboard-btn" onClick={() => navigate("/dashboard")}>
+              <span className="btn-icon">📊</span>
+              Dashboard
             </button>
-            <button className="signup-btn" onClick={() => navigate("/signup")}>
-              Sign Up
+            <button className="password-health-btn" onClick={() => navigate("/password-health")}>
+              <span className="btn-icon">🔐</span>
+              Password Health
+            </button>
+            <button className="vulnerability-btn" onClick={() => navigate("/vulnerability-analysis")}>
+              <span className="btn-icon">🔍</span>
+              Vulnerability Analysis
             </button>
           </div>
         </div>
       </header>
 
       <div className="hero-section">
-        <div className="tagline-container">
-          <h2 className="main-tagline">Breach.AI</h2>
-          <p className="sub-tagline">Fortify Before They Breach</p>
+        <div className="hero-content">
+          <div className="hero-image-left">
+            <img src="/img1.svg" alt="Security Shield" className="hero-img" />
+          </div>
+          
+          <div className="tagline-container">
+            <h2 className="main-tagline">KravnAI</h2>
+            <p className="sub-tagline">Next-Gen AI Password Security Platform</p>
+            <h3 className="app-title">Machine Learning • Attack Simulation • Vulnerability Analysis</h3>
+          </div>
+          
+          <div className="hero-image-right">
+            <img src="/img2.svg" alt="Cyber Security" className="hero-img" />
+          </div>
         </div>
-        <h3 className="app-title">Password Strength Analyzer</h3>
       </div>
 
       <div className="password-checker">
@@ -1116,8 +1094,22 @@ const MainPage = ({ password, setPassword, showPassword, setShowPassword }) => {
             className="toggle-visibility"
             onClick={() => setShowPassword(!showPassword)}
             aria-label={showPassword ? "Hide password" : "Show password"}
+            title={showPassword ? "Hide password" : "Show password"}
           >
-            {showPassword ? "Hide" : "Show"}
+            <span className="toggle-icon">
+              {showPassword ? (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                  <line x1="1" y1="1" x2="23" y2="23"/>
+                </svg>
+              ) : (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              )}
+            </span>
+            <span className="toggle-text">{showPassword ? "Hide" : "Show"}</span>
           </button>
         </div>
 
@@ -1166,6 +1158,14 @@ const MainPage = ({ password, setPassword, showPassword, setShowPassword }) => {
             </button>
 
             <button
+              onClick={() => navigate("/password-health")}
+              className="password-health-main-btn"
+            >
+              <span className="btn-icon">🔐</span>
+              Password Health Dashboard
+            </button>
+
+            <button
               onClick={() => {
                 // Pass the password with the correct structure
                 const analysisData = {
@@ -1193,7 +1193,7 @@ const MainPage = ({ password, setPassword, showPassword, setShowPassword }) => {
                   state: { analysisData },
                 });
               }}
-              className="vulnerability-btn"
+              className="vulnerability-main-btn"
               disabled={!password}
             >
               Vulnerability Analysis
@@ -1285,7 +1285,7 @@ const MainPage = ({ password, setPassword, showPassword, setShowPassword }) => {
               {/* Centered and styled Visualize Attack Analysis button */}
               <div className="center-btn-row">
                 <button
-                  className="primary-gradient-btn"
+                  className="visualize-attack-btn"
                   onClick={handleAttackAnalysis}
                   disabled={!password}
                 >
@@ -1620,7 +1620,7 @@ const MainPage = ({ password, setPassword, showPassword, setShowPassword }) => {
                     type: "Personal Info",
                     pattern: (() => {
                       const personalPatterns = [
-                        /barclays|user|name|birthday|birth|date|year|month|day|phone|mobile|address|city|state|country|zip|postal|code|id|number|account|bank|card|credit|debit|ssn|social|security|driver|license|passport|visa|mastercard|amex|discover|paypal|venmo|cashapp|zelle|chase|wellsfargo|bankofamerica|citibank|usbank|pnc|tdbank|capitalone|ally|synchrony|barclaycard|americanexpress|visa|mastercard|discover|amex/i,
+                        /user|name|birthday|birth|date|year|month|day|phone|mobile|address|city|state|country|zip|postal|code|id|number|account|bank|card|credit|debit|ssn|social|security|driver|license|passport|visa|mastercard|amex|discover|paypal|venmo|cashapp|zelle|chase|wellsfargo|bankofamerica|citibank|usbank|pnc|tdbank|capitalone|ally|synchrony|americanexpress|visa|mastercard|discover|amex/i,
                         /(19|20)\d{2}/, // Years 1900-2099
                         /(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])/, // MM/DD or DD/MM
                         /(0[1-9]|1[0-2])\/(0[1-9]|[12]\d|3[01])\/(19|20)\d{2}/, // MM/DD/YYYY
@@ -1635,7 +1635,7 @@ const MainPage = ({ password, setPassword, showPassword, setShowPassword }) => {
                     })(),
                     severity: (() => {
                       const personalPatterns = [
-                        /barclays|user|name|birthday|birth|date|year|month|day|phone|mobile|address|city|state|country|zip|postal|code|id|number|account|bank|card|credit|debit|ssn|social|security|driver|license|passport|visa|mastercard|amex|discover|paypal|venmo|cashapp|zelle|chase|wellsfargo|bankofamerica|citibank|usbank|pnc|tdbank|capitalone|ally|synchrony|barclaycard|americanexpress|visa|mastercard|discover|amex/i,
+                        /user|name|birthday|birth|date|year|month|day|phone|mobile|address|city|state|country|zip|postal|code|id|number|account|bank|card|credit|debit|ssn|social|security|driver|license|passport|visa|mastercard|amex|discover|paypal|venmo|cashapp|zelle|chase|wellsfargo|bankofamerica|citibank|usbank|pnc|tdbank|capitalone|ally|synchrony|americanexpress|visa|mastercard|discover|amex/i,
                         /(19|20)\d{2}/,
                         /(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])/,
                         /(0[1-9]|1[0-2])\/(0[1-9]|[12]\d|3[01])\/(19|20)\d{2}/,
@@ -2215,7 +2215,7 @@ const MainPage = ({ password, setPassword, showPassword, setShowPassword }) => {
             }
 
             .attack-card h4 {
-              color: #00ffff;
+              color: #ff1744;
               margin: 0 0 0.5rem 0;
               font-size: 1rem;
             }
@@ -2252,16 +2252,16 @@ const MainPage = ({ password, setPassword, showPassword, setShowPassword }) => {
               border-radius: 12px;
               padding: 2rem;
               position: relative;
-              color: white;
+              color: #ffffff;
             }
 
             .ml-modal h2 {
-              color: #00ffff;
+              color: #ff1744;
               margin-bottom: 2rem;
             }
 
             .ml-modal h3 {
-              color: #00ffff;
+              color: #ff1744;
               margin: 1.5rem 0 1rem;
             }
 
@@ -2337,8 +2337,22 @@ const MainPage = ({ password, setPassword, showPassword, setShowPassword }) => {
                   className="toggle-visibility"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
+                  title={showPassword ? "Hide password" : "Show password"}
                 >
-                  {showPassword ? "Hide" : "Show"}
+                  <span className="toggle-icon">
+                    {showPassword ? (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                        <line x1="1" y1="1" x2="23" y2="23"/>
+                      </svg>
+                    ) : (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                      </svg>
+                    )}
+                  </span>
+                  <span className="toggle-text">{showPassword ? "Hide" : "Show"}</span>
                 </button>
                 <button
                   className="analyze-button"
@@ -2361,8 +2375,8 @@ const MainPage = ({ password, setPassword, showPassword, setShowPassword }) => {
                     <div key={label} className="legend-item">
                       <span className="legend-label">{label}:</span>
                       <span className="legend-value" style={{
-                        color: radarData.datasets[0].data[index] > 70 ? '#ff4444' :
-                              radarData.datasets[0].data[index] > 40 ? '#ffbb33' : '#00C851'
+                        color: radarData.datasets[0].data[index] > 70 ? '#ff1744' :
+                              radarData.datasets[0].data[index] > 40 ? '#ff5722' : '#4CAF50'
                       }}>
                         {radarData.datasets[0].data[index].toFixed(1)}%
                       </span>
@@ -2374,6 +2388,86 @@ const MainPage = ({ password, setPassword, showPassword, setShowPassword }) => {
           </div>
         </div>
       )}
+
+      {/* Footer Section */}
+      <footer className="app-footer">
+        <div className="footer-content">
+          <div className="footer-section">
+            <h3 className="footer-title">KravnAI</h3>
+            <p className="footer-description">
+              Next-Gen AI Password Security Platform providing advanced password analysis, 
+              vulnerability assessment, and security recommendations.
+            </p>
+            <div className="footer-social">
+              <a href="https://github.com/LogicLordAkshat" target="_blank" rel="noopener noreferrer" className="social-link">
+                <span className="social-icon">🐙</span>
+                GitHub
+              </a>
+              <a href="https://www.linkedin.com/in/akshat-srivastava-83a684209/" target="_blank" rel="noopener noreferrer" className="social-link">
+                <span className="social-icon">💼</span>
+                LinkedIn
+              </a>
+              <a href="#" className="social-link">
+                <span className="social-icon">🐦</span>
+                Twitter
+              </a>
+            </div>
+          </div>
+          
+          <div className="footer-section">
+            <h4 className="footer-heading">Quick Links</h4>
+            <ul className="footer-links">
+              <li><a href="/dashboard" className="footer-link">Dashboard</a></li>
+              <li><a href="/password-health" className="footer-link">Password Health</a></li>
+              <li><a href="/vulnerability-analysis" className="footer-link">Vulnerability Analysis</a></li>
+              <li><a href="/attack-simulation" className="footer-link">Attack Simulation</a></li>
+            </ul>
+          </div>
+          
+          <div className="footer-section">
+            <h4 className="footer-heading">Features</h4>
+            <ul className="footer-links">
+              <li><a href="#" className="footer-link">Password Strength Analysis</a></li>
+              <li><a href="#" className="footer-link">ML-Powered Security</a></li>
+              <li><a href="#" className="footer-link">Breach Detection</a></li>
+              <li><a href="#" className="footer-link">Real-time Monitoring</a></li>
+            </ul>
+          </div>
+          
+          <div className="footer-section">
+            <h4 className="footer-heading">Security</h4>
+            <ul className="footer-links">
+              <li><a href="#" className="footer-link">Privacy Policy</a></li>
+              <li><a href="#" className="footer-link">Terms of Service</a></li>
+              <li><a href="#" className="footer-link">Security Guidelines</a></li>
+              <li><a href="#" className="footer-link">Data Protection</a></li>
+            </ul>
+          </div>
+          
+          <div className="footer-section">
+            <h4 className="footer-heading">Support</h4>
+            <ul className="footer-links">
+              <li><a href="#" className="footer-link">Documentation</a></li>
+              <li><a href="#" className="footer-link">Help Center</a></li>
+              <li><a href="#" className="footer-link">Contact Us</a></li>
+              <li><a href="#" className="footer-link">Bug Reports</a></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div className="footer-bottom">
+          <div className="footer-copyright">
+            <p>&copy; 2025 Made by <span className="creator-names">Akshat & Shivam</span>. All rights reserved.</p>
+            <p className="footer-subtitle">Powered by Advanced AI & Machine Learning</p>
+          </div>
+          <div className="footer-tech">
+            <span className="tech-badge">React</span>
+            <span className="tech-badge">Node.js</span>
+            <span className="tech-badge">Python</span>
+            <span className="tech-badge">AI/ML</span>
+          </div>
+        </div>
+      </footer>
 
       <style jsx>{`
         /* ... existing styles ... */

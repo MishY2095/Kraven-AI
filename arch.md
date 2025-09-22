@@ -1,4 +1,4 @@
-# Breach.AI - Password Security System Architecture
+# KravnAI - Password Security System Architecture
 
 ## System Overview
 

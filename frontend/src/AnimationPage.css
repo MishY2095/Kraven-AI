@@ -7,7 +7,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  color: white;
+  color: #ffffff;
   font-family: 'Arial', sans-serif;
 }
 
@@ -48,7 +48,7 @@
 .title-main {
   font-size: 4rem;
   margin: 0;
-  background: linear-gradient(90deg, #00AEEF, #FFFFFF);
+  background: linear-gradient(90deg, #ff1744, #ff1744);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -77,13 +77,13 @@
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 3;
-  color: #00AEEF;
+  color: #ff1744;
   text-shadow: 0 0 15px rgba(0, 174, 239, 0.7);
 }
 
 .shield-ring {
   position: absolute;
-  border: 3px solid #00AEEF;
+  border: 3px solid #ff1744;
   border-radius: 50%;
   animation: pulse 2s infinite;
   top: 0;

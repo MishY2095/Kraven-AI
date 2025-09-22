@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Barclays Password Manager",
+  "name": "KravnAI Password Manager",
   "version": "1.0",
-  "description": "A secure password manager with generator and auto-fill capabilities",
+  "description": "KravnAI - A secure password manager with AI-powered analysis and auto-fill capabilities",
   "permissions": [
     "storage",
     "activeTab",
